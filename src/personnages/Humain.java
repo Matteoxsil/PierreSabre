@@ -1,16 +1,56 @@
 package personnages;
-
+ 
 public class Humain {
 	private String name;
 	private String favoriteDrink;
 	private int money;
-	
+	private int tailleMemoire = 30;
+
+	protected Humain[] memoire = new Humain[30];
+	private int nombreConnaissance = 0;
 	
 	public Humain(String name, String favoriteDrink, int money) {
 		super();
 		this.name = name;
 		this.favoriteDrink = favoriteDrink;
 		this.money = money;
+	}
+	private void memoriser(Humain autreHumain) {
+		if(nombreConnaissance <tailleMemoire) {
+			memoire[nombreConnaissance] = autreHumain;
+			nombreConnaissance++;
+		}
+		else {
+			for(int i = 1; i< tailleMemoire; i++) {
+				memoire[i-1] = memoire[i];
+			}
+			memoire[nombreConnaissance-1] = autreHumain;
+		}
+	}
+	
+	public void repondre(Humain autreHumain) {
+		direBonjour();
+		memoriser(autreHumain);
+		
+	}
+	public void faireConnaissanceAvec(Humain autreHumain) {
+		this.direBonjour();
+
+		autreHumain.repondre(this);
+		this.memoriser(autreHumain);
+		
+	}
+	public void listerConnaissance() {
+		StringBuilder listeConnaissance = new StringBuilder();
+		listeConnaissance.append("je connais beaucoup de monde dont : ");
+
+		for(int i = 0; i< nombreConnaissance; i++) {
+			listeConnaissance.append(memoire[i].getName());
+			if(i < nombreConnaissance-1)
+				listeConnaissance.append(", ");
+
+		}
+		parler(listeConnaissance.toString());
 	}
 	protected void parler(String texte) {
 		System.out.println("(" + name + ") - " + texte);
@@ -43,6 +83,7 @@ public class Humain {
 	public int getMoney() {
 		return money;
 	}
+
 	
 	
 }
