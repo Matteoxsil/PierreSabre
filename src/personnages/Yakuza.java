@@ -12,7 +12,12 @@ public class Yakuza extends Humain{
 	public int getReputation() {
 		return reputation;
 	}
-
+	
+	@Override
+	public void direBonjour() {
+		super.direBonjour();
+		parler("Mon clan est celui de "+ clan + ".");
+	}
 	public void extorquer(Commercant victime) {
 		parler("tiens tiens ne serait ca pas un faible marchant qui passe par là");
 		parler("si tu tiens à la vie donne moi ta bourse !");
