@@ -56,7 +56,7 @@ public class Humain {
 		System.out.println("(" + name + ") - " + texte);
 	}
 	public void direBonjour() {
-		parler("Bonjour ! Je m'appelle " + name + "et j'aime boire du " + favoriteDrink);
+		parler("Bonjour ! Je m'appelle " + name + " et j'aime boire du " + favoriteDrink);
 	}
 	public void boire() {
 		parler("MMMM, un bon verre de " + favoriteDrink + " ! GLOUPS !");
