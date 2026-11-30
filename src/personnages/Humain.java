@@ -7,7 +7,7 @@ public class Humain {
 	private int tailleMemoire = 30;
 
 	protected Humain[] memoire = new Humain[30];
-	private int nombreConnaissance = 0;
+	protected int nombreConnaissance = 0;
 	
 	public Humain(String name, String favoriteDrink, int money) {
 		super();
